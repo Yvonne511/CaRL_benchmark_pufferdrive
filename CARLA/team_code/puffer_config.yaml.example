@@ -1,0 +1,22 @@
+# PufferDriveAgent configuration
+# Copy this to the directory passed as path_to_conf_file and rename to
+# puffer_config.yaml, filling in the paths for your setup.
+
+# Path to PufferDrive4 repo root.  Added to sys.path so pufferlib is importable.
+puffer_repo_dir: /scratch/yw4142/PufferDrive4
+
+# Path to the training experiment directory.
+# Must contain config.yaml (auto-saved by pufferl.train) and a models/ subdir.
+experiment_dir: /scratch/yw4142/experiments/puffer_drive_abc123
+
+# Optional: explicit model checkpoint to load.
+# If omitted, the lexicographically latest *.pt in experiment_dir/models/ is used.
+# Can be absolute or relative to experiment_dir.
+# model_path: models/model_puffer_drive_000100.pt
+
+# Compute device.  Defaults to 'cuda' when a GPU is available, else 'cpu'.
+# device: cuda
+
+# Policy step every N CARLA steps (CARLA runs at 10 Hz).
+# Set to 1 to run the policy at 10 Hz (same as training).
+action_repeat: 1

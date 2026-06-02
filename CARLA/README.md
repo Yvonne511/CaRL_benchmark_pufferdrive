@@ -1,3 +1,31 @@
+# Commands
+export CARLA_ROOT=/scratch/yw4142/CaRL/CARLA/carla
+export WORK_DIR=/scratch/yw4142/CaRL/CARLA/original_leaderboard
+export PYTHONPATH=$PYTHONPATH:${CARLA_ROOT}/PythonAPI/carla
+export SCENARIO_RUNNER_ROOT=${WORK_DIR}/scenario_runner
+export LEADERBOARD_ROOT=${WORK_DIR}/leaderboard
+export PYTHONPATH="${CARLA_ROOT}/PythonAPI/carla/":"${SCENARIO_RUNNER_ROOT}":"${LEADERBOARD_ROOT}":${PYTHONPATH}
+export RECORD=1 RECORD_VIEW=chase
+export SAVE_PATH=/scratch/yw4142/CaRL/CARLA/videos
+
+mamba activate carl
+pip install -e /scratch/yw4142/PufferDrive4
+$CARLA_ROOT/CarlaUE4.sh -RenderOffScreen -carla-port=2000 &
+
+python3 $LEADERBOARD_ROOT/leaderboard/leaderboard_evaluator.py \
+    --routes=custom_leaderboard/leaderboard/data/longest6.xml \
+    --repetitions=1 \
+    --track=MAP \
+    --checkpoint=results/tomate_debug.json \
+    --agent=team_code/puffer_drive_agent.py \
+    --agent-config=team_code/checkpoints/tomate/ \
+    --debug=0 \
+    --traffic-manager-seed=0 \
+    --port=2000 \
+    --timeout=900 \
+    --traffic-manager-port=8000
+
+python /scratch/yw4142/CaRL/CARLA/tools/result_parser.py --results /scratch/yw4142/CaRL/CARLA/results/tomate_debug.json --xml /scratch/yw4142/CaRL/CARLA/custom_leaderboard/leaderboard/data/longest6.xml
 # CaRL - CARLA
 
 This folder contains the code to train and evaluate RL agents with the CARLA leaderboard 2.0.

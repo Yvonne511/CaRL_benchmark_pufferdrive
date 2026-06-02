@@ -211,3 +211,7 @@ marimo/_static/
 marimo/_lsp/
 __marimo__/
 .idea/
+# Local/generated/heavy CARLA assets
+CARLA/carla/
+CARLA/team_code/checkpoints/
+CARLA/videos/
